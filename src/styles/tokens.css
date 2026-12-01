@@ -1,0 +1,37 @@
+:root {
+  /* ---------- Paleta lyber: fundo quase preto azulado + azul-ciano neon ---------- */
+  --c-bg: #050a14; /* fundo da página (também é o texto sobre botões ciano: contraste ~11:1) */
+  --c-bg-deep: #030710; /* rodapé e faixas mais escuras */
+  --c-surface: #0b1626; /* cartões, campos, modal */
+  --c-surface2: #112038; /* hover, áreas em destaque */
+  --c-text: #eaf4ff; /* texto principal */
+  --c-muted: #9fb3c8; /* texto secundário (contraste ~8:1 sobre o fundo) */
+  --c-accent: #22c7ff; /* ciano: ações, links e destaques */
+  --c-accent-strong: #7be0ff; /* hover e textos pequenos de destaque */
+  --c-accent-soft: #1a9fd0;
+  --c-accent2: #2f6bff; /* azul elétrico: gradientes e detalhes */
+  --c-accent2-soft: #6f9bff;
+  --c-line: rgba(140, 190, 255, 0.14);
+  --c-line-soft: rgba(140, 190, 255, 0.08);
+  --c-line-strong: rgba(140, 190, 255, 0.34);
+  --c-danger: #ff7b7b;
+  --c-success: #4fdca0;
+  --c-glow: rgba(34, 199, 255, 0.28);
+
+  --font-display: 'Sora Variable', 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --header-h: 76px;
+  --section-y: clamp(72px, 11vw, 140px);
+
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entradas e respostas ao toque */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* o que já está na tela e se move */
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 60px -28px rgba(0, 0, 0, 0.7);
+}

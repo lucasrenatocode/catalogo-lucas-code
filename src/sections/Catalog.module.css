@@ -1,0 +1,170 @@
+.section {
+  padding-block: var(--section-y);
+  background: var(--c-surface);
+}
+.section em {
+  font-style: normal;
+  background: linear-gradient(95deg, var(--c-accent-strong), var(--c-accent) 50%, var(--c-accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Estado vazio ---------- */
+.emptyWrap {
+  position: relative;
+  display: grid;
+  gap: 28px;
+}
+.ghosts {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.ghost {
+  display: grid;
+  gap: 12px;
+  padding: 14px 14px 20px;
+  border: 1px dashed var(--c-line-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(11, 22, 38, 0.5);
+}
+.ghostMedia {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  background: radial-gradient(80% 80% at 70% 20%, rgba(34, 199, 255, 0.18), transparent 70%), var(--c-surface2);
+}
+.ghostLine {
+  height: 10px;
+  margin-inline: 4px;
+  border-radius: 999px;
+  background: rgba(140, 190, 255, 0.14);
+}
+.ghostPill {
+  width: 40%;
+  height: 28px;
+  margin: 4px 0 0 4px;
+  border-radius: 999px;
+  background: rgba(34, 199, 255, 0.14);
+}
+.emptyText {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 32rem;
+  color: var(--c-muted);
+}
+.emptyText :global(a) {
+  margin-top: 8px;
+}
+.emptyTitle {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  color: var(--c-text);
+}
+@media (min-width: 900px) {
+  .emptyWrap {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(17, 32, 56, 0.7), rgba(11, 22, 38, 0.7));
+  box-shadow: var(--shadow-soft);
+  transition:
+    border-color 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--c-line-strong);
+    transform: translateY(-2px);
+  }
+  .card:hover .img {
+    transform: scale(1.03);
+  }
+}
+
+.media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: radial-gradient(80% 80% at 70% 20%, rgba(34, 199, 255, 0.22), transparent 70%), var(--c-surface2);
+}
+.img {
+  transition: transform 0.5s var(--ease-out);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--c-accent);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px 22px 24px;
+}
+.name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--c-text);
+}
+.desc {
+  color: var(--c-muted);
+  line-height: 1.55;
+}
+.price {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--c-accent-strong);
+}
+.note {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--c-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* No celular, só um cartão-fantasma: três empilhados ficam longos demais. */
+@media (max-width: 639px) {
+  .ghost:nth-child(n + 2) {
+    display: none;
+  }
+}
